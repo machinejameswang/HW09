@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HW11 — 熱門電影看板</title>
+  <!-- 載入 Google Fonts: Outfit 與 Microsoft JhengHei -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- 背景點綴球 -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="container">
+    <!-- 頁首與搜尋 -->
+    <header>
+      <div class="header-title">
+        <h1>熱門電影資料看板</h1>
+        <p>基於 FastAPI 與 SQLite3 開發，動態呈現 HW11 爬取的精選電影資料</p>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜尋電影名稱或類型...">
+      </div>
+    </header>
+
+    <!-- 數據統計區 -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <span class="stat-title">資料總數</span>
+        <span class="stat-value" id="statCount">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title">平均評分</span>
+        <span class="stat-value" id="statAvg">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title">最受歡迎電影</span>
+        <span class="stat-value" id="statTop" style="font-size: 1.2rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</span>
+      </div>
+    </div>
+
+    <!-- 電影網格 -->
+    <div class="movies-grid" id="moviesGrid">
+      <!-- 由 JavaScript 動態填入 -->
+    </div>
+  </div>
+
+  <!-- JSON 詳情彈出視窗 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">電影 JSON 資料</h3>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre><code id="jsonDisplay"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 聊天機器人浮動按鈕 -->
+  <button class="chat-trigger" id="chatTrigger" title="開啟電影 AI 助手">💬</button>
+
+  <!-- 聊天視窗 -->
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-window-header">
+      <h4><span class="header-dot"></span> 電影 AI 助手</h4>
+      <button class="chat-close-btn" id="chatCloseBtn">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        👋 您好！我是您的電影 AI 助手。
+        您可以問我關於本看板的電影資訊，例如：
+        
+        • 🏆 『**評分最高**的電影是哪部？』
+        • 🎭 『有什麼**愛情片**或**喜劇片**嗎？』
+        • ⏳ 『**片長最長**的電影是哪部？』
+        • 🔍 輸入電影名稱，如：『**泰坦尼克号**』查詢詳情。
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="請輸入您的問題...">
+      <button class="chat-send-btn" id="chatSendBtn">✈️</button>
+    </div>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
